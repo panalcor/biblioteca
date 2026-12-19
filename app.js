@@ -255,7 +255,9 @@ function ficha(b) {
     ${b.dq ? `<div class="blk"><h5>De qué va</h5><p>${esc(b.dq)}</p></div>` : ''}
     ${b.av ? `<div class="blk"><h5>Avisos de contenido</h5><p class="warn">${esc(b.av)}</p></div>` : ''}
     ${b.res ? `<div class="blk"><h5>Sinopsis</h5><p>${esc(b.res)}</p></div>` : ''}
-    <div class="acts"><a class="btn" href="${drive}" target="_blank" rel="noopener">📖 Abrir en Drive</a></div>
+    <div class="blk"><h5>Dónde está</h5><p>Archivos › Google Drive › IPAD › LIBROS › ${esc((b.dir || b.L || '').split('/').join(' › '))}</p></div>
+    <div class="acts"><button class="btn" id="copiar">📋 Copiar título</button><a class="btn sec" href="${drive}" target="_blank" rel="noopener">Abrir en Drive</a></div>
+    <p style="color:var(--mut);font-size:13px;margin:8px 0 0">Copia el título, abre la app <b>Archivos</b>, pégalo en el buscador y toca el libro. Si no se abre solo, pulsa compartir → <b>Libros</b>.</p>
     <div class="seg">${Object.entries(EST).map(([k, t]) => `<button data-e="${k}" class="${(mk.e || 'pendiente') === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div class="mine">Mi nota <select id="mi"><option value="">—</option>${[10,9,8,7,6,5,4,3,2,1].map(n => `<option${mk.mi == n ? ' selected' : ''}>${n}</option>`).join('')}</select>
       ${mk.d ? `<span>· ${EST[mk.e] || ''} el ${esc(mk.d)}</span>` : ''}</div>
@@ -268,6 +270,7 @@ function ficha(b) {
     upd({e: x.dataset.e === 'pendiente' ? undefined : x.dataset.e, d: new Date().toLocaleDateString('es-ES')});
     sh.querySelectorAll('.seg button').forEach(y => y.classList.toggle('on', y === x)); render();
   });
+  $('#copiar').onclick = async () => { const t = b.file ? b.file.replace(/\.[^.]+$/, '') : b.t; try { await navigator.clipboard.writeText(t); toast('Título copiado: ábrelo en Archivos'); } catch { prompt('Copia este título:', t); } };
   $('#mi').onchange = e => upd({mi: e.target.value || undefined});
   $('#mnota').oninput = e => upd({n: e.target.value || undefined});
   const srow = $('#srow'); if (srow) srow.onclick = e => { const c = e.target.closest('.card[data-i]'); if (c) ficha(DB.libros[+c.dataset.i]); };
