@@ -228,7 +228,7 @@ function ajustes(m) {
   <div class="card-s"><h4>Copia de lo que has marcado</h4><p style="color:var(--mut);margin:0 0 12px">Guárdala en Archivos o Drive por si cambias de iPad o borras la app.</p>
     <div class="acts" style="margin:0"><button class="btn" id="exp">Guardar copia</button><label class="btn sec" style="text-align:center">Recuperar copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
   <div class="card-s"><h4>Bloquear</h4><p style="color:var(--mut);margin:0 0 12px">Olvida el PIN en este iPad; la próxima vez te lo pedirá.</p><button class="btn sec" id="lockb">Bloquear ahora</button></div>
-  <div class="card-s"><h4>Cómo abrir un libro</h4><p style="color:var(--mut);margin:0">Pulsa <b>Abrir en Drive</b>: se abre en la app de Google Drive. Desde ahí, botón de compartir → <b>Abrir en</b> → <b>Libros</b> para leerlo con el visor del iPad. Si un día no tienes conexión, Drive solo abrirá los libros que hayas marcado como «Disponible sin conexión».</p></div>`;
+  <div class="card-s"><h4>Cómo abrir un libro</h4><p style="color:var(--mut);margin:0"><b>EPUB:</b> pulsa <b>Copiar para buscar en Archivos</b>, abre la app <b>Archivos</b> › Drive › IPAD › LIBROS, pega en el buscador, mantén pulsado el libro › <b>Compartir</b> › <b>Libros</b>. Desde la app de Drive no funciona: Drive no le dice al iPad que es un libro. <b>PDF:</b> <b>Abrir en Drive</b> funciona bien. Lo que mandes a Libros queda guardado allí, también sin conexión.</p></div>`;
   $('#exp').onclick = () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(M, null, 1)], {type:'application/json'}));
     a.download = `biblioteca-marcas-${new Date().toISOString().slice(0, 10)}.json`; a.click();
@@ -256,8 +256,11 @@ function ficha(b) {
     ${b.av ? `<div class="blk"><h5>Avisos de contenido</h5><p class="warn">${esc(b.av)}</p></div>` : ''}
     ${b.res ? `<div class="blk"><h5>Sinopsis</h5><p>${esc(b.res)}</p></div>` : ''}
     <div class="blk"><h5>Dónde está</h5><p>Archivos › Google Drive › IPAD › LIBROS › ${esc((b.dir || b.L || '').split('/').join(' › '))}</p></div>
-    <div class="acts"><button class="btn" id="copiar">📋 Copiar título</button><a class="btn sec" href="${drive}" target="_blank" rel="noopener">Abrir en Drive</a></div>
-    <p style="color:var(--mut);font-size:13px;margin:8px 0 0">Copia el título, abre la app <b>Archivos</b>, pégalo en el buscador y toca el libro. Si no se abre solo, pulsa compartir → <b>Libros</b>.</p>
+    ${b.f === 'epub'
+      ? `<div class="acts"><button class="btn" id="copiar">📋 Copiar para buscar en Archivos</button></div>
+    <p style="color:var(--mut);font-size:13px;margin:8px 0 0">Los EPUB no se abren desde Drive. Abre la app <b>Archivos</b> › Drive › IPAD › LIBROS, pega en el buscador y mantén pulsado el libro › <b>Compartir</b> › <b>Libros</b>.</p>`
+      : `<div class="acts"><button class="btn" id="copiar">📋 Copiar título</button><a class="btn sec" href="${drive}" target="_blank" rel="noopener">Abrir en Drive</a></div>
+    <p style="color:var(--mut);font-size:13px;margin:8px 0 0">Los PDF se ven bien en Drive. También puedes buscarlo en <b>Archivos</b> con el título copiado y mandarlo a <b>Libros</b>.</p>`}
     <div class="seg">${Object.entries(EST).map(([k, t]) => `<button data-e="${k}" class="${(mk.e || 'pendiente') === k ? 'on' : ''}">${t}</button>`).join('')}</div>
     <div class="mine">Mi nota <select id="mi"><option value="">—</option>${[10,9,8,7,6,5,4,3,2,1].map(n => `<option${mk.mi == n ? ' selected' : ''}>${n}</option>`).join('')}</select>
       ${mk.d ? `<span>· ${EST[mk.e] || ''} el ${esc(mk.d)}</span>` : ''}</div>
